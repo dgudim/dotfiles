@@ -3,7 +3,7 @@
 # diff all
 
 # version
-# Betaflight / STM32F405 (S405) 4.5.5 Sep 12 2026 / 13:58:27 (norevision) MSP API: 1.46
+# Betaflight / STM32F405 (S405) 4.5.5 Nov 21 2026 / 14:44:17 (norevision) MSP API: 1.46
 # config rev: 92c695a
 
 # start the command batch
@@ -25,17 +25,22 @@ resource MOTOR 2 B00
 resource MOTOR 4 B01
 
 # feature
+feature TELEMETRY
 feature OSD
 
 # serial
 serial 0 64 115200 57600 0 115200
+serial 5 8192 115200 57600 0 115200
 
 # mixer
-mixer CUSTOM
 mmix 0  1.000 -1.000  0.772 -1.000
 mmix 1  1.000 -1.000 -0.772  1.000
 mmix 2  1.000  1.000  0.772  1.000
 mmix 3  1.000  1.000 -0.772 -1.000
+
+# beeper
+beeper -SYSTEM_INIT
+beeper -ON_USB
 
 # beacon
 beacon RX_LOST
@@ -46,13 +51,34 @@ aux 0 0 0 1900 2100 0 0
 aux 1 1 1 900 1075 0 0
 aux 2 2 1 1400 1600 0 0
 aux 3 13 2 1875 2100 0 0
+aux 4 35 2 1800 2100 0 0
+aux 5 51 5 900 1275 0 0
+
+# vtxtable
+vtxtable bands 5
+vtxtable channels 8
+vtxtable band 1 BOSCAM_A A CUSTOM  5865 5845 5825 5805 5785 5765 5745 5725
+vtxtable band 2 BOSCAM_B B CUSTOM  5733 5752 5771 5790 5809 5828 5847 5866
+vtxtable band 3 BOSCAM_E E CUSTOM  5705 5685 5665 5645 5885 5905 5925 5945
+vtxtable band 4 FATSHARK F CUSTOM  5740 5760 5780 5800 5820 5840 5860 5880
+vtxtable band 5 RACEBAND R CUSTOM  5658 5695 5732 5769 5806 5843 5880 5917
+vtxtable powerlevels 3
+vtxtable powervalues 25 200 400
+vtxtable powerlabels 25 200 500
+
+# vtx
+vtx 4 7 5 1 0 900 1500
+vtx 5 7 5 4 0 1500 2100
 
 # master
 set acc_calibration = -77,26,-235,1
 set baro_hardware = NONE
 set max_check = 1950
+set rc_smoothing_auto_factor = 52
 set fpv_mix_degrees = 15
 set motor_pwm_protocol = DSHOT300
+set motor_output_reordering = 3,2,1,0,4,5,6,7
+set align_board_yaw = 180
 set bat_capacity = 5000
 set vbat_max_cell_voltage = 420
 set vbat_min_cell_voltage = 300
@@ -61,41 +87,79 @@ set ibata_scale = 303
 set ibata_offset = -32000
 set small_angle = 180
 set pid_process_denom = 2
-set osd_tim1 = 2562
-set osd_tim2 = 2563
-set osd_vbat_pos = 2433
-set osd_tim_2_pos = 2102
-set osd_flymode_pos = 2457
-set osd_g_force_pos = 2329
+set report_cell_voltage = ON
+set osd_warn_bitmask = 313343
+set osd_tim1 = 2561
+set osd_tim2 = 2560
+set osd_vbat_pos = 2529
+set osd_rssi_pos = 417
+set osd_link_quality_pos = 2401
+set osd_link_tx_power_pos = 387
+set osd_rssi_dbm_pos = 2433
+set osd_tim_1_pos = 2455
+set osd_tim_2_pos = 2487
+set osd_flymode_pos = 2551
+set osd_g_force_pos = 2201
+set osd_throttle_pos = 2519
+set osd_vtx_channel_pos = 2082
 set osd_crosshairs_pos = 2286
 set osd_ah_sbar_pos = 2287
 set osd_ah_pos = 2159
-set osd_craft_name_pos = 2082
-set osd_power_pos = 2296
-set osd_warnings_pos = 2378
-set osd_avg_cell_voltage_pos = 2440
+set osd_craft_name_pos = 2443
+set osd_power_pos = 248
+set osd_warnings_pos = 2410
+set osd_avg_cell_voltage_pos = 2497
+set osd_core_temp_pos = 2104
+set osd_rate_profile_name_pos = 2504
+set osd_pid_profile_name_pos = 2536
+set osd_profile_name_pos = 66
 set osd_stat_bitmask = 1073770540
 set osd_canvas_height = 13
+set vtx_band = 5
+set vtx_channel = 1
+set vtx_power = 3
+set vtx_low_power_disarm = UNTIL_FIRST_ARM
+set vtx_freq = 5658
+set vcd_video_system = PAL
 set craft_name = RED BARON
 set pilot_name = kloud
 
 profile 0
 
+# profile 0
+set profile_name = 3s
+set vbat_sag_compensation = 20
+set auto_profile_cell_count = 3
+set feedforward_averaging = 2_POINT
+set feedforward_smooth_factor = 45
+set feedforward_jitter_factor = 8
+
 profile 1
+
+# profile 1
+set profile_name = default
+set auto_profile_cell_count = -1
 
 profile 2
 
 # profile 2
+set profile_name = 4s
+set vbat_sag_compensation = 100
+set motor_output_limit = 85
+set auto_profile_cell_count = 4
+set feedforward_averaging = 2_POINT
 set feedforward_smooth_factor = 45
+set feedforward_jitter_factor = 8
 
 profile 3
 
 # restore original profile selection
-profile 2
+profile 3
 
 rateprofile 0
 
 # rateprofile 0
+set rateprofile_name = act-630
 set roll_rc_rate = 17
 set pitch_rc_rate = 14
 set yaw_rc_rate = 14
