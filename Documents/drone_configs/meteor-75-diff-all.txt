@@ -1,4 +1,4 @@
-# 
+#
 
 # diff all
 
@@ -15,7 +15,7 @@ defaults nosave
 board_name BETAFPVG473
 manufacturer_id BEFH
 mcu_id 0047004a5942500120323557
-signature 
+signature
 
 # name: Crazy dawg
 
@@ -86,8 +86,8 @@ set small_angle = 180
 set pid_process_denom = 2
 set simplified_gyro_filter_multiplier = 115
 set report_cell_voltage = ON
-set osd_warn_bitmask = 313343
-set osd_rssi_dbm_alarm = -99
+set osd_warn_bitmask = 280575
+set osd_rssi_dbm_alarm = -100
 set osd_tim1 = 1537
 set osd_tim2 = 1280
 set osd_vbat_pos = 2369
@@ -125,7 +125,7 @@ set vtx_band = 5
 set vtx_channel = 4
 set vtx_power = 1
 set vtx_low_power_disarm = UNTIL_FIRST_ARM
-set vtx_freq = 5658
+set vtx_freq = 5769
 set vcd_video_system = NTSC
 set craft_name = Crazy dawg
 set pilot_name = kloud
@@ -203,4 +203,4 @@ rateprofile 0
 
 # save configuration
 save
-# 
+#
