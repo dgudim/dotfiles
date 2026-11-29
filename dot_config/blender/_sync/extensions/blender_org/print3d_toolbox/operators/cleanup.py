@@ -143,7 +143,7 @@ class MESH_OT_clean_non_manifold(Operator):
         import bmesh
         cls.select_non_manifold_verts(use_wire=True, use_boundary=True, use_verts=True)
         bm = bmesh.from_edit_mesh(context.edit_object.data)
-        return sum((1 for v in bm.verts if v.select))
+        return sum(1 for v in bm.verts if v.select)
 
     @classmethod
     def fill_non_manifold(cls, sides: int):

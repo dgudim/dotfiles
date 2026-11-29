@@ -5,7 +5,7 @@
 
 if "bpy" in locals():
     from pathlib import Path
-    essentials.reload_recursive(Path(__file__).parent, locals())
+    essentials.reload_recursive(Path(__file__).parent, locals())  # noqa: F821
 else:
     import bpy
     from bpy.props import PointerProperty

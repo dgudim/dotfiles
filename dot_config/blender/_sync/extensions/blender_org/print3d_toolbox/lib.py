@@ -6,25 +6,24 @@ import array
 import random
 from collections.abc import Iterator, MutableSequence
 from random import uniform
-from typing import Any, NamedTuple
+from typing import Any
 
 import bmesh
 import bpy
 import mathutils
 from bmesh.types import BMesh, BMFace
-from bpy.types import Modifier, Object, Operator
+from bpy.types import Modifier, Object
 from mathutils import Vector
 
 from . import var
 
 
-class EnumProp(NamedTuple):
-    op: Operator
-    prop: str
+# Units
+# -------------------------------------
 
 
 def clean_float(value: float, precision: int = 0) -> str:
-    # Avoid scientific notation and strip trailing zeros: 0.000 -> 0.0
+    """Avoid scientific notation and strip trailing zeros: 0.000 -> 0.0"""
 
     text = f"{value:.{precision}f}"
     index = text.rfind(".")
@@ -229,7 +228,7 @@ def face_is_distorted(face: BMFace, angle: float) -> bool:
 
 def gn_setup(ng_name: str, ob: Object) -> Modifier:
     if (ng := bpy.data.node_groups.get(ng_name)) is None:
-        with bpy.data.libraries.load(str(var.NODEGROUPS_FILE)) as (data_from, data_to):
+        with bpy.data.libraries.load(str(var.NODEGROUPS_FILE)) as (_, data_to):
             data_to.node_groups = [ng_name]
         ng = data_to.node_groups[0]
 
@@ -243,15 +242,15 @@ def gn_setup(ng_name: str, ob: Object) -> Modifier:
     return md
 
 
-def md_input_set(md: Modifier, id: str, value: Any, enum_prop: EnumProp = ()) -> None:
-    if hasattr(md, "properties"):  # VER >= 5.2
-        getattr(md.properties.inputs, id).value = value
-    else:
-        if enum_prop:
-            enum_items = [x[1] for x in enum_prop.op.__class__.__annotations__[enum_prop.prop].keywords["items"]]
-            md[id] = enum_items.index(value)
-        else:
-            md[id] = value
+def md_input_set(md: Modifier, prop: str, value: Any, enum_items: list[str] = ()) -> None:
+    if bpy.app.version >= (5, 2, 0):  # VER
+        getattr(md.properties.inputs, prop).value = value
+        return
+
+    if enum_items:
+        value = enum_items.index(value)
+
+    md[prop] = value
 
 
 def md_panel_set(md: Modifier, id: int, value: bool) -> None:

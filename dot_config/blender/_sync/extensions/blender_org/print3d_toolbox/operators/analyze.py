@@ -11,8 +11,15 @@ from bpy.types import Object, Operator
 from .. import report
 
 
-def _get_unit(unit_system: str, unit: str) -> tuple[float, str]:
-    # Returns unit length relative to meter and unit symbol
+def _get_unit_scale() -> tuple[float, bool]:
+    unit = bpy.context.scene.unit_settings
+    use_scale = unit.system != "NONE"
+    scale = unit.scale_length if use_scale else 1.0
+    return scale, use_scale
+
+
+def _get_unit_length() -> tuple[float, str]:
+    """Returns unit length relative to meter and unit symbol"""
 
     units = {
         "METRIC": {
@@ -29,78 +36,93 @@ def _get_unit(unit_system: str, unit: str) -> tuple[float, str]:
             "THOU": (0.0000254, "thou"),
         },
     }
+    unit = bpy.context.scene.unit_settings
 
     try:
-        return units[unit_system][unit]
+        return units[unit.system][unit.length_unit]
     except KeyError:
-        fallback_unit = "CENTIMETERS" if unit_system == "METRIC" else "INCHES"
-        return units[unit_system][fallback_unit]
+        fallback_unit = "CENTIMETERS" if unit.system == "METRIC" else "INCHES"
+        return units[unit.system][fallback_unit]
 
 
 class MESH_OT_info_volume(Operator):
     bl_idname = "mesh.print3d_info_volume"
     bl_label = "Calculate Volume"
-    bl_description = "Report the volume of the active mesh"
+    bl_description = "Report the volume of selected objects"
 
     def execute(self, context):
         from .. import lib
 
-        scene = context.scene
-        unit = scene.unit_settings
-        scale = 1.0 if unit.system == "NONE" else unit.scale_length
-        obj = context.object
+        vol = 0.0
 
-        bm = lib.bmesh_copy_from_object(obj, apply_modifiers=True)
-        volume = bm.calc_volume()
-        bm.free()
+        for ob in context.selected_objects:
+            try:
+                bm = lib.bmesh_copy_from_object(ob, apply_modifiers=True)
+                vol += bm.calc_volume()
+            finally:
+                bm.free()
 
-        if unit.system == "NONE":
-            volume_fmt = lib.clean_float(volume, 8)
+        scale, use_scale = _get_unit_scale()
+
+        if use_scale:
+            length, symbol = _get_unit_length()
+            vol_float = vol * (scale ** 3.0) / (length ** 3.0)
+            vol_fmt = f"{lib.clean_float(vol_float, 4)} {symbol}"
         else:
-            length, symbol = _get_unit(unit.system, unit.length_unit)
+            vol_fmt = lib.clean_float(vol, 8)
 
-            volume_unit = volume * (scale ** 3.0) / (length ** 3.0)
-            volume_str = lib.clean_float(volume_unit, 4)
-            volume_fmt = f"{volume_str} {symbol}"
-
-        report.update(report.info("Volume", f"{volume_fmt}³"))
+        report.update(report.info("Volume", f"{vol_fmt}³"))
 
         return {"FINISHED"}
+
+    def invoke(self, context, event):
+        if not context.selected_objects:
+            self.report({"ERROR"}, "At least one mesh object must be selected")
+            return {"CANCELLED"}
+
+        return self.execute(context)
 
 
 class MESH_OT_info_area(Operator):
     bl_idname = "mesh.print3d_info_area"
     bl_label = "Calculate Area"
-    bl_description = "Report the surface area of the active mesh"
+    bl_description = "Report the surface area of selected objects"
 
     def execute(self, context):
         from .. import lib
 
-        scene = context.scene
-        unit = scene.unit_settings
-        scale = 1.0 if unit.system == "NONE" else unit.scale_length
-        obj = context.object
+        area = 0.0
 
-        bm = lib.bmesh_copy_from_object(obj, apply_modifiers=True)
-        area = lib.bmesh_calc_area(bm)
-        bm.free()
+        for ob in context.selected_objects:
+            try:
+                bm = lib.bmesh_copy_from_object(ob, apply_modifiers=True)
+                area += lib.bmesh_calc_area(bm)
+            finally:
+                bm.free()
 
-        if unit.system == "NONE":
-            area_fmt = lib.clean_float(area, 8)
+        scale, use_scale = _get_unit_scale()
+
+        if use_scale:
+            length, symbol = _get_unit_length()
+            area_float = area * (scale ** 2.0) / (length ** 2.0)
+            area_fmt = f"{lib.clean_float(area_float, 4)} {symbol}"
         else:
-            length, symbol = _get_unit(unit.system, unit.length_unit)
-
-            area_unit = area * (scale ** 2.0) / (length ** 2.0)
-            area_str = lib.clean_float(area_unit, 4)
-            area_fmt = f"{area_str} {symbol}"
+            area_fmt = lib.clean_float(area, 8)
 
         report.update(report.info("Area", f"{area_fmt}²"))
 
         return {"FINISHED"}
 
+    def invoke(self, context, event):
+        if not context.selected_objects:
+            self.report({"ERROR"}, "At least one mesh object must be selected")
+            return {"CANCELLED"}
 
-# ---------------
+        return self.execute(context)
+
+
 # Geometry Checks
+# ---------------------------------------------
 
 
 def execute_check(self, context):
@@ -128,6 +150,7 @@ class MESH_OT_check_solid(Operator):
     @staticmethod
     def main_check(obj: Object, data: list):
         import array
+
         from .. import lib
 
         # TODO bow-tie quads
@@ -218,7 +241,7 @@ class MESH_OT_check_shells(Operator):
         bpy.context.view_layer.update()
         try:
             shells = md.node_warnings[0].message
-        except:
+        except IndexError:
             shells = "ERROR"
 
         obj.modifiers.remove(md)
@@ -238,6 +261,7 @@ class MESH_OT_check_degenerate(Operator):
     @staticmethod
     def main_check(obj: Object, data: list):
         import array
+
         from .. import lib
 
         thr_length = bpy.context.scene.print3d_toolbox.threshold_zero
@@ -263,6 +287,7 @@ class MESH_OT_check_nonplanar(Operator):
     @staticmethod
     def main_check(obj: Object, data: list):
         import array
+
         from .. import lib
 
         angle_nonplanar = bpy.context.scene.print3d_toolbox.angle_nonplanar
@@ -331,6 +356,7 @@ class MESH_OT_check_overhang(Operator):
     @staticmethod
     def main_check(obj: Object, data: list):
         from mathutils import Vector
+
         from .. import lib
 
         angle_overhang = (math.pi / 2.0) - bpy.context.scene.print3d_toolbox.angle_overhang
@@ -413,7 +439,7 @@ class MESH_OT_report_select(Operator):
         try:
             for i in item.indices:
                 elems[i].select_set(True)
-        except:
+        except IndexError:
             # possible arrays are out of sync
             self.report({"ERROR"}, "Report is out of date, re-run check")
 

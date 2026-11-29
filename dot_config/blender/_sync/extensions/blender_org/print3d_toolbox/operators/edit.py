@@ -227,7 +227,8 @@ class MESH_OT_hollow(Operator):
         from .. import lib
 
         md = lib.gn_setup("Hollow", context.object)
-        lib.md_input_set(md, "Socket_5", self.offset_direction.title(), lib.EnumProp(self, "offset_direction"))
+        items = md.node_group.nodes["Menu Switch"].enum_items.keys()
+        lib.md_input_set(md, "Socket_5", self.offset_direction.title(), enum_items=items)
         lib.md_input_set(md, "Socket_3", self.offset)
         lib.md_input_set(md, "Socket_2", self.voxel_size)
         lib.md_input_set(md, "Socket_4", self.offset_surface_only)
@@ -318,47 +319,54 @@ class OBJECT_OT_align_xy(Operator):
     )
 
     def execute(self, context):
-        # FIXME: Undo is inconsistent.
-        # FIXME: Would be nicer if rotate could pick some object-local axis.
+        # FIXME Undo is inconsistent
+        # FIXME Would be nicer if rotate could pick some object-local axis
         import bmesh
         from mathutils import Vector
 
         is_edit_mesh = context.mode == "EDIT_MESH"
         skip_invalid = []
 
-        for obj in (ob for ob in context.selected_objects if ob.type == "MESH"):
-            orig_loc = obj.location.copy()
-            orig_scale = obj.scale.copy()
-
-            # When in edit mode, do as the edit mode does.
-            if is_edit_mesh:
-                bm = bmesh.from_edit_mesh(obj.data)
-                faces = [f for f in bm.faces if f.select]
-            else:
-                faces = [p for p in obj.data.polygons if p.select]
-
-            if not faces:
-                skip_invalid.append(obj.name)
+        for ob in context.selected_objects:
+            if ob.type != "MESH":
                 continue
 
-            # Rotate object so average normal of selected faces points down.
-            normal = Vector((0.0, 0.0, 0.0))
+            orig_loc = ob.location.copy()
+            orig_scale = ob.scale.copy()
+
+            if is_edit_mesh:
+                bm = bmesh.from_edit_mesh(ob.data)
+                faces = [f for f in bm.faces if f.select]
+            else:
+                faces = [p for p in ob.data.polygons if p.select]
+
+            if not faces:
+                skip_invalid.append(ob.name)
+                continue
+
+            normal = Vector()
+            inv_T = ob.matrix_world.to_3x3().inverted_safe().transposed()
             if self.use_face_area:
                 for face in faces:
                     if is_edit_mesh:
-                        normal += (face.normal * face.calc_area())
+                        normal += face.normal * face.calc_area()
                     else:
-                        normal += (face.normal * face.area)
+                        normal += face.normal * face.area
+                normal = inv_T @ normal
             else:
                 for face in faces:
-                    normal += face.normal
-            normal = normal.normalized()
-            normal.rotate(obj.matrix_world)  # local -> world.
-            offset = normal.rotation_difference(Vector((0.0, 0.0, -1.0)))
-            offset = offset.to_matrix().to_4x4()
-            obj.matrix_world = offset @ obj.matrix_world
-            obj.scale = orig_scale
-            obj.location = orig_loc
+                    normal += (inv_T @ face.normal).normalized()
+
+            normal.normalize()
+
+            ob.matrix_world = normal.rotation_difference(Vector((0.0, 0.0, -1.0))).to_matrix().to_4x4() @ ob.matrix_world
+
+            for i, scale in enumerate(orig_scale):
+                if scale < 0.0:
+                    ob.matrix_world.col[i] = -ob.matrix_world.col[i]
+
+            ob.location = orig_loc
+            ob.scale = orig_scale
 
         if skip_invalid:
             if len(skip_invalid) == 1:
@@ -419,10 +427,11 @@ class MESH_OT_scale_to_volume(Operator):
 
         def calc_volume(obj: Object) -> float:
             from .. import lib
-            bm = lib.bmesh_copy_from_object(obj, apply_modifiers=True)
-            volume = bm.calc_volume(signed=True)
-            bm.free()
-            return volume
+            try:
+                bm = lib.bmesh_copy_from_object(obj, apply_modifiers=True)
+                return bm.calc_volume(signed=True)
+            finally:
+                bm.free()
 
         if not context.selected_objects:
             self.report({"ERROR"}, "At least one mesh object must be selected")
@@ -488,10 +497,10 @@ class MESH_OT_scale_to_bounds(Operator):
 
         if context.mode == "EDIT_MESH":
             obj = context.edit_object
-            length, axis = calc_length([Vector(v) @ obj.matrix_world for v in obj.bound_box])
+            length, axis = calc_length([obj.matrix_world @ Vector(v) for v in obj.bound_box])
         else:
             length, axis = calc_length([
-                Vector(v) @ obj.matrix_world
+                obj.matrix_world @ Vector(v)
                 for obj in context.selected_editable_objects
                 for v in obj.bound_box
             ])

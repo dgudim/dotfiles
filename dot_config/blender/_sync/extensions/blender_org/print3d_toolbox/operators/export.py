@@ -2,8 +2,6 @@
 # SPDX-FileCopyrightText: 2013-2023 Campbell Barton
 # SPDX-FileCopyrightText: 2016-2026 Mikhail Rachinskiy
 
-# Export wrappers and integration with external tools.
-
 from pathlib import Path
 
 import bpy
@@ -33,47 +31,44 @@ class EXPORT_SCENE_OT_export(Operator):
         export_scale = unit_utils.to_value(unit_utils.systems.METRIC, unit_utils.categories.LENGTH, "1", str_ref_unit=props.export_unit_scale)
         scale_factor = unit.scale_length / export_scale
 
-        global_scale = scale_factor if (unit.system != "NONE" and props.export_unit_scale != "m") else 1.0
-        path_mode = "COPY" if props.use_copy_textures else "AUTO"
         filepath = bpy.path.ensure_ext(self.filepath, f".{props.export_format.lower()}")
         Path(filepath).parent.mkdir(parents=True, exist_ok=True)
 
         options = {
             "filepath": filepath,
-            "global_scale": global_scale,
+            "global_scale": scale_factor if (unit.system != "NONE" and props.export_unit_scale != "m") else 1.0,
             "apply_modifiers": True,
             "export_selected_objects": True,
         }
 
-        if props.export_format == "STL":
-            options["ascii_format"] = props.use_ascii_format
-            if bpy.app.version >= (5, 2, 0):  # VER
-                options["evaluation_mode"] = "DAG_EVAL_VIEWPORT"
-            ret = bpy.ops.wm.stl_export(**options)
-        elif props.export_format == "PLY":
-            options |= {
-                "ascii_format": props.use_ascii_format,
-                "export_uv": props.use_uv,
-                "export_normals": props.use_normals,
-                "export_colors": "SRGB" if props.use_colors else "NONE",
-                "export_attributes": False,
-            }
-            ret = bpy.ops.wm.ply_export(**options)
-        elif props.export_format == "OBJ":
-            options |= {
-                "export_uv": props.use_uv,
-                "export_normals": props.use_normals,
-                "export_colors": props.use_colors,
-                "export_materials": props.use_copy_textures,
-                "path_mode": path_mode,
-                "export_eval_mode": "DAG_EVAL_VIEWPORT",
-            }
-            ret = bpy.ops.wm.obj_export(**options)
-        else:
-            assert 0
+        match props.export_format:
+            case "STL":
+                options["ascii_format"] = props.use_ascii_format
+                if bpy.app.version >= (5, 2, 0):  # VER
+                    options["evaluation_mode"] = "DAG_EVAL_VIEWPORT"
+                ret = bpy.ops.wm.stl_export(**options)
+            case "PLY":
+                options |= {
+                    "ascii_format": props.use_ascii_format,
+                    "export_uv": props.use_uv,
+                    "export_normals": props.use_normals,
+                    "export_colors": "SRGB" if props.use_colors else "NONE",
+                    "export_attributes": False,
+                }
+                ret = bpy.ops.wm.ply_export(**options)
+            case "OBJ":
+                options |= {
+                    "export_uv": props.use_uv,
+                    "export_normals": props.use_normals,
+                    "export_colors": props.use_colors,
+                    "export_materials": props.use_copy_textures,
+                    "path_mode": "COPY" if props.use_copy_textures else "AUTO",
+                    "export_eval_mode": "DAG_EVAL_VIEWPORT",
+                }
+                ret = bpy.ops.wm.obj_export(**options)
 
-        # for formats that don't support images
-        if path_mode == "COPY" and props.export_format in {"STL", "PLY"}:
+        # For formats that don't support images
+        if props.use_copy_textures and props.export_format in {"STL", "PLY"}:
             _image_copy_guess(filepath, context.selected_objects)
 
         if "FINISHED" in ret:
@@ -153,5 +148,5 @@ def _image_copy_guess(filepath: str, objects: list[Object]) -> None:
             ext = os.path.splitext(imagepath)[1]
 
             imagepath_dst = filepath_noext + ext
-            print(f"copying texture: {imagepath!r} -> {imagepath_dst!r}")
+            print(f"Copying texture: {imagepath!r} -> {imagepath_dst!r}")
             shutil.copy(imagepath, imagepath_dst)
