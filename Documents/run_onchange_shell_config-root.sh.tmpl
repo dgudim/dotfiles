@@ -6,7 +6,8 @@ set -o pipefail
 # theme hash: {{ include "dot_config/oh-my-posh/shell_theme_root.json" | sha256sum }}
 # aliases hash: {{ include "dot_bash_aliases.tmpl" | sha256sum }}
 # profile hash: {{ include "dot_bash_profile" | sha256sum }}
-# env hash: {{ include "dot_bash_env" | sha256sum }}
+# env hash: {{ include "dot_bash_env.tmpl" | sha256sum }}
+# env common hash: {{ include ".chezmoitemplates/bash-env" | sha256sum }}
 # rc hash: {{ include "dot_bashrc" | sha256sum }}
 # git hash: {{ include "dot_config/git/config.tmpl" | sha256sum }}
 
@@ -36,7 +37,7 @@ sudo cp -v --remove-destination {{ joinPath .chezmoi.sourceDir "dot_config/oh-my
 # Bash stuff
 sudo cp -v --remove-destination {{ joinPath .chezmoi.sourceDir "dot_bashrc" | quote }} /root/.bashrc
 sudo cp -v --remove-destination {{ joinPath .chezmoi.sourceDir "dot_bash_profile" | quote }} /root/.bash_profile
-sudo cp -v --remove-destination {{ joinPath .chezmoi.sourceDir "dot_bash_env" | quote }} /root/.bash_env
+cat {{ joinPath .chezmoi.sourceDir "dot_bash_env.tmpl" | quote }} | chezmoi execute-template | sudo tee /root/.bash_env >/dev/null
 cat {{ joinPath .chezmoi.sourceDir "dot_bash_aliases.tmpl" | quote }} | chezmoi execute-template | sudo tee /root/.bash_aliases 1>/dev/null
 
 # Git config
