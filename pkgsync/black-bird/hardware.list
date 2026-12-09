@@ -36,6 +36,7 @@ python-validity
 # Modem
 mmconneqt-git
 modem-manager-gui-hg
+fwupd-modemmanager
 
 # Gaming
 # steam

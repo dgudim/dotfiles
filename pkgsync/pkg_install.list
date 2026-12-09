@@ -581,7 +581,6 @@ xorg-xauth
 aw-awatcher
 slicer-udev
 android-udev
-gjs
 nawk
 open-in-native-client
 waypipe
@@ -617,6 +616,7 @@ gvfs-dnssd
 kimageformats
 kdeplasma-addons
 plasma-browser-integration
+firefox-extension-plasma-integration
 kdeconnect
 # kde-snap-assist
 kde-thumbnailer-apk
