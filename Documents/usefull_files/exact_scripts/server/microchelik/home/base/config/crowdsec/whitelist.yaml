@@ -1,10 +1,11 @@
 name: kloud/whitelist
-description: "Never ban LAN, Docker or Tailscale"
+description: "Never ban LAN, Docker, Tailscale or explicit allowlist"
 whitelist:
-  reason: "local network"
+  reason: "local networks + explicit"
   cidr:
     - "10.0.0.0/8"
     - "172.16.0.0/12"
     - "192.168.0.0/16"
     - "100.64.0.0/10"
     - "127.0.0.0/8"
+    - "31.44.102.225/32"

@@ -7,6 +7,12 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
   "lsp_highlight_debounce": 175,
   "languages": {
     "Python": {
@@ -28,11 +34,13 @@
     "active_encoding_button": "enabled"
   },
   "git_panel": {
+    "dock": "left",
     "show_count_badge": true,
     "file_icons": true,
     "tree_view": true
   },
   "project_panel": {
+    "dock": "left",
     "git_status_indicator": true,
     "diagnostic_badges": true
   },
@@ -52,6 +60,7 @@
     "metrics": true
   },
   "agent": {
+    "dock": "right",
     "enabled": false,
     "button": false,
     "favorite_models": [],

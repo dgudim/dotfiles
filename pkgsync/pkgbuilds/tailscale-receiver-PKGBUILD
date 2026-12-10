@@ -1,0 +1,71 @@
+# Maintainer: dgudim <dgudim@gmail.com>
+pkgname=tailscale-receiver-git
+pkgver=r26.fe5fd69
+pkgrel=1
+pkgdesc='Receive Taildrop files and send them from a file manager'
+arch=('x86_64')
+url='https://github.com/1999AZZAR/tailscale_receiver'
+license=('MIT')
+depends=('bash' 'tailscale')
+makedepends=('git' 'go')
+optdepends=(
+    'libnotify: desktop notifications when a file is sent or received'
+    'kdialog: device picker for Dolphin and the send command'
+    'zenity: device picker and Nautilus error dialogs'
+    'libnewt: whiptail device picker'
+)
+provides=('tailscale-receiver')
+conflicts=('tailscale-receiver')
+backup=('etc/default/tailscale-receive')
+source=('git+https://github.com/1999AZZAR/tailscale_receiver.git')
+sha256sums=('SKIP')
+
+pkgver() {
+    cd tailscale_receiver
+    printf 'r%s.%s' "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+    cd tailscale_receiver
+    # Upstream installs under /usr/local. The package uses /usr.
+    sed -i 's|/usr/local/bin|/usr/bin|g' \
+        tailscale-receive-go.service \
+        tailscale-send.desktop \
+        nautilus-send-to-tailscale
+}
+
+build() {
+    cd tailscale_receiver
+    export CGO_CPPFLAGS="${CPPFLAGS}"
+    export CGO_CFLAGS="${CFLAGS}"
+    export CGO_CXXFLAGS="${CXXFLAGS}"
+    export CGO_LDFLAGS="${LDFLAGS}"
+    export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+    export GOTOOLCHAIN=local
+    go build -o tailscale-receiver-go ./cmd/receiver
+}
+
+package() {
+    cd tailscale_receiver
+
+    install -Dm755 tailscale-receiver-go "$pkgdir/usr/bin/tailscale-receiver-go"
+    install -Dm755 tailscale-send.sh "$pkgdir/usr/bin/tailscale-send.sh"
+    install -Dm755 nautilus-send-to-tailscale \
+        "$pkgdir/usr/share/tailscale-receiver/nautilus-send-to-tailscale"
+    install -Dm644 tailscale-send.desktop \
+        "$pkgdir/usr/share/kio/servicemenus/tailscale-send.desktop"
+    install -Dm644 tailscale-receive-go.service \
+        "$pkgdir/usr/lib/systemd/system/tailscale-receive-go.service"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+    install -Dm644 /dev/stdin "$pkgdir/etc/default/tailscale-receive" <<'EOF'
+# Tailscale Receiver
+# The service runs as root and gives received files to TARGET_USER.
+# With TARGET_DIR unset, files land in that user's ~/Downloads/tailscale.
+#TARGET_USER=
+#TARGET_DIR=
+#POLL_INTERVAL=15s
+#ARCHIVE_DAYS=14
+#LOG_LEVEL=info
+EOF
+}

@@ -6,7 +6,9 @@
 		source firehol_level1
 		source firehol_level2
 		source borestad_abuseipdb_30d
-        
+
+        allow 31.44.102.225/32
+        #     ^ Explicit allowlist
         allow 10.0.0.0/8
         allow 172.16.0.0/12
         #     ^ Docker n stuff

@@ -1,6 +1,6 @@
 services:
   neko:
-    image: "ghcr.io/m1k1o/neko/firefox"
+    image: "ghcr.io/m1k1o/neko/intel-firefox"
     container_name: neko
     labels:
       homepage.group: "Public"
@@ -21,27 +21,20 @@ services:
       - "59001:59001/tcp"
     devices:
       - /dev/dri:/dev/dri
+    group_add:
+      - "481"
+      - "484"
+    volumes:
+      - "./policy.json:/usr/lib/firefox/distribution/policies.json:ro"
     environment:
-      # https://github.com/m1k1o/neko/issues/573
-      NNEKO_CAPTURE_VIDEO_PIPELINE: |
-        ximagesrc display-name={display} show-pointer=true use-damage=false
-          ! video/x-raw,framerate=25/1
-          ! videoconvert ! queue
-          ! video/x-raw,format=NV12
-          ! vaapih264enc
-            name=encoder
-            preset=2
-            gop-size=25
-            spatial-aq=true
-            temporal-aq=true
-            bitrate=4096
-            vbv-buffer-size=4096
-            rc-mode=6
-          ! h264parse config-interval=-1
-          ! video/x-h264,stream-format=byte-stream
-          ! appsink name=appsink
+      LIBVA_DRIVER_NAME: "iHD"
+      NEKO_HWENC: "vaapi"
+      NEKO_VIDEO_CODEC: "h264"
+      NEKO_CAPTURE_VIDEO_CODEC: "h264"
+      GST_VAAPI_DRM_DEVICE: "/dev/dri/renderD128"
+      NEKO_VIDEO_PIPELINE: "ximagesrc display-name={display} show-pointer=false use-damage=false ! video/x-raw,framerate=25/1 ! videoconvert ! queue ! video/x-raw,format=NV12 ! vah264enc ! video/x-h264,stream-format=byte-stream,profile=constrained-baseline ! appsink name=appsink"
+      NEKO_CAPTURE_VIDEO_PIPELINE: "ximagesrc display-name={display} show-pointer=false use-damage=false ! video/x-raw,framerate=25/1 ! videoconvert ! queue ! video/x-raw,format=NV12 ! vah264enc ! video/x-h264,stream-format=byte-stream,profile=constrained-baseline ! appsink name=appsink"
       NEKO_DESKTOP_SCREEN: '1920x1080@30'
-      NEKO_CAPTURE_VIDEO_CODEC: h264
       NEKO_MEMBER_MULTIUSER_USER_PASSWORD: ${NEKO_MEMBER_MULTIUSER_USER_PASSWORD}
       NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD: ${NEKO_MEMBER_MULTIUSER_ADMIN_PASSWORD}
       NEKO_MEMBER_PROVIDER: multiuser
@@ -51,12 +44,19 @@ services:
       NEKO_WEBRTC_UDPMUX: 59001
       NEKO_WEBRTC_TCPMUX: 59001
       NEKO_WEBRTC_ICELITE: true
-      NEKO_WEBRTC_NAT1TO1: ${PUBLIC_IP}
+      NEKO_WEBRTC_NAT1TO1: "${SERVER_LAN_IP} ${PUBLIC_IP}"
       NEKO_SERVER_PROXY: true
     networks:
       - default
       - proxy
-
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        chmod 666 /dev/dri/* 2>/dev/null || true
+        sed -i 's|DISPLAY="%(ENV_DISPLAY)s"|DISPLAY="%(ENV_DISPLAY)s",LIBVA_DRIVER_NAME="iHD"|g' /etc/neko/supervisord.conf /etc/neko/supervisord/firefox.conf
+        rm -rf /home/neko/.cache/gstreamer-1.0
+        exec /usr/bin/supervisord -c /etc/neko/supervisord.conf
 networks:
   proxy:
     external: true

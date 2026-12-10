@@ -237,11 +237,11 @@
   <component name="JdkInstallerHistory">
     <option name="installedItems">
       <installed-jdk>
-        <option name="fullText" value="Amazon Corretto 1.8.0_362" />
-        <option name="installDir" value="$USER_HOME$/.jdks/corretto-1.8.0_362" />
-        <option name="sha256" value="649dad358d51a631b68e7223433f5ad2360bcf40b0ba4cf021e4305b87d0f9ec" />
-        <option name="url" value="https://corretto.aws/downloads/resources/8.362.08.1/amazon-corretto-8.362.08.1-linux-x64.tar.gz" />
-        <option name="versionText" value="1.8.0_362" />
+        <option name="fullText" value="JetBrains Runtime 21.0.11" />
+        <option name="installDir" value="$USER_HOME$/.jdks/jbr-21.0.11" />
+        <option name="sha256" value="255e47175863ed7be108da3eae3133e8f1a78eff47f938d447acec11a5556b14" />
+        <option name="url" value="https://cache-redirector.jetbrains.com/intellij-jbr/jbrsdk-21.0.11-linux-x64-b1163.125.tar.gz" />
+        <option name="versionText" value="21.0.11" />
       </installed-jdk>
     </option>
   </component>
@@ -727,28 +727,31 @@
     "BuildView.Splitter.Proportion": "0.38428184",
     "CHARACTER_FILTER_HISTORY": "jah",
     "ChangesViewManager.DETAILS_SPLITTER_PROPORTION": "0.38215858",
+    "CidrDebugProfileConversion": "true",
     "ColorChooser.RecentColors": "255-216-57-255,,,52-32-10-255,,,86-52-16-255,,,217-163-67-255,,,104-151-187-255,,,255-218-77-255,,,255-157-59-255,,,255-80-80-255,,,214-255-255-255,,,176-41-255-255,,,77-137-255-255,,,255-153-47-255,,,255-59-59-255,,,166-166-255-255,,,157-221-255-255,,,150-171-245-255,,,255-110-110-255,,,133-192-133-255,,,229-60-57-255,,,150-185-222-255",
     "CommitChangeListDialog.DETAILS_SPLITTER_PROPORTION_2": "0.6007752",
-    "CommitToolWindow.COMMIT_SPLITTER_PROPORTION": "0.55381167",
+    "CommitToolWindow.COMMIT_SPLITTER_PROPORTION": "0.76421636",
     "ExpandBeforeRunStepsPanel": "true",
     "INSPECTION_FILTER_HISTORY": "17\nblocking\ncontexts blocking\nlambda\nautoclo\nclos\nauto closable\ntry with resources\nstatic\ninitial capa",
     "IdeErrorsDialog.LAST_OK_ACTION": "REPORT_AND_CLEAR_ALL",
-    "InstalledPluginsSearchHistory": "emul\nplantuml\nplantu\nplant\nplan",
+    "InstalledPluginsSearchHistory": "classic\nemul\nplantuml\nplantu\nplant",
     "KEYMAP": "set value\nrename\nnext highlighted\nnext pro\nedit",
-    "LAST_CALCULATED_COLOR_INDEX_KEY": "8",
-    "MarketplacePluginsSearchHistory": "plantuml\nplauml\npluml\numl\nul",
+    "LAST_CALCULATED_COLOR_INDEX_KEY": "0",
+    "MarketplacePluginsSearchHistory": "classic\nplantuml\nplauml\npluml\numl",
     "MemberChooser.copyJavadoc": "false",
     "MemberChooser.showClasses": "true",
     "MobileminApi": "26",
     "MoveFile.OpenInEditor": "true",
-    "NextRunPlatformUpdateBuild": "AI-253.32098.37.2534.15336583",
-    "NextRunPlatformUpdateSelfBuild": "AI-253.32098.37.2534.15232325",
-    "NextRunPlatformUpdateVersion": "Panda 4 | 2025.3.4 Patch 1",
+    "NextRunPlatformUpdateBuild": "AI-262.10968.63.2622.16975389",
+    "NextRunPlatformUpdateSelfBuild": "AI-262.9437.185.2621.16467767",
+    "NextRunPlatformUpdateVersion": "Rabbit 2 | 2026.2.2 Patch 2",
     "NlScreenModeProvider": "RENDER",
     "NonModalCommitPromotionState": "ACCEPTED",
     "PROJECT_STRUCTURE_NOTIFICATION_LAST_HIDDEN_TIMESTAMP": "1773601669489",
     "PluginConfigurable.selectionTab": "1",
     "RunOnceActivity.TerminalFontSettingsService.fixStoredNonMonospacedFonts": "true",
+    "RunOnceActivity.TerminalOptionsProvider.TerminalEngineMigration.2026.1": "true",
+    "RunOnceActivity.TerminalOptionsProvider.appTitleMigration.2026.1.1": "true",
     "RunOnceActivity.TerminalOptionsProvider.migration.2025.1.1": "true",
     "RunOnceActivity.VFSInitializationConditionsToFusReporter": "true",
     "RunOnceActivity.cache.folding.model.on.disk.true": "true",
@@ -819,7 +822,7 @@
     "SPLIT_EDITOR_MODE_/mnt/fast_storage/projects/StudioProjects/Scheduler/app/src/main/res/navigation/nav_graph.xml": "DEACTIVATED",
     "SPLIT_EDITOR_MODE_/mnt/fast_storage/projects/StudioProjects/VTHelper/composeApp/src/androidMain/res/drawable/ic_launcher_background.xml": "FULL",
     "SPLIT_EDITOR_MODE_/mnt/fast_storage/projects/StudioProjects/VTHelper/composeApp/src/androidMain/res/mipmap-anydpi-v26/ic_launcher.xml": "DEACTIVATED",
-    "SettingsSearchHistory": "images\nemul\npreview\ngenerate\ndict",
+    "SettingsSearchHistory": "plugins\nimages\nemul\npreview\ngenerate",
     "SonarLint.analyzeAllFiles.hideWarning": "true",
     "SonarLint.firstAutoAnalysisDate": "1704108964216",
     "SonarLint.lastPromotionNotificationDate": "1777923953449",
@@ -838,7 +841,8 @@
     "com.gmail.blueboxware.libgdxplugin.time.com.badlogicgames.gdx_gdx": "1711441824822",
     "com.gmail.blueboxware.libgdxplugin.versions.com.badlogicgames.box2dlights_box2dlights": "1.5",
     "com.gmail.blueboxware.libgdxplugin.versions.com.badlogicgames.gdx_gdx": "1.12.1",
-    "com.google.aiplugin.rag.indexer.implementation": "com.google.aiplugin.rag.bm25.CrawlerBm25Indexer/v3",
+    "com.google.aiplugin.rag.indexer.implementation": "com.google.aiplugin.rag.bm25.LucindexBm25Indexer/v1",
+    "com.google.gct.login2.ui.StartupSignInDialog.shownVersion": "2026.2",
     "com.intellij.history.integration.ui.views.FileHistoryDialog.0": "300",
     "com.intellij.history.integration.ui.views.FileHistoryDialog.1": "800",
     "com.intellij.history.integration.ui.views.SelectionHistoryDialog.0": "300",
@@ -849,11 +853,12 @@
     "experimental.ui.first.promotion.localdate": "2023-12-06",
     "experimental.ui.promo.banner.disabled": "true",
     "experimental.ui.used.version": "242.21829.142.2421.12409432",
-    "file.gist.reindex.count": "578",
+    "file.gist.reindex.count": "579",
     "fileTypeChangedCounter": "11",
     "find.popup.splitter": "0.65595466",
     "fontSizeToResetConsole": "13.0",
     "fontSizeToResetEditor": "13.0",
+    "git.working.trees.stop.showing.new.badge": "true",
     "got.it.tooltip.Plugins Auto-Update": "1",
     "got.it.tooltip.changes.view.toolwindow": "1",
     "got.it.tooltip.filter.tip": "1",
@@ -868,7 +873,7 @@
     "ignore.essential-highlighting.mode": "true",
     "input.method.disabler.muted": "true",
     "inspector.open.Declared Attributes": "true",
-    "installed.kotlin.plugin.version": "253.32098.37.2534.15232325-AS",
+    "installed.kotlin.plugin.version": "262.9437.185.2621.16467767-AS",
     "is-getting-started-opened": "true",
     "kotlin.lastUpdateCheck": "1778101047261",
     "kotlin.updates.whats.new.shown.for": "2.2.20",
@@ -880,9 +885,13 @@
     "org.intellij.images.editor.actions.BackgroundImageDialog#recent": "",
     "previousColorScheme": "_@user_Gruvbox Dark Medium",
     "rainbow.selected.color.option.name": "Round Brackets",
-    "registry.to.advanced.settings.migration.build": "AI-253.32098.37.2534.15232325",
+    "registry.to.advanced.settings.migration.build": "AI-262.9437.185.2621.16467767",
     "selected.color.option.type": "KOTLIN_SEMICOLON",
     "settings.code.style.selected.tab.JAVA": "Spaces",
+    "settings.new.badge.shown.count.configurable.group.editor": "3",
+    "settings.new.badge.shown.count.editor.preferences.appearance": "1",
+    "settings.new.badge.shown.count.preferences.editor": "2",
+    "show.new.ui.onboarding.on.start": "true",
     "sonarlint_rule_filter": "try with re\ngeneric\nswitch\nstatic\nchild\njava:S1158",
     "studio.bot.shown": "true",
     "studio.ml.bot.history.legacySessionRestored": "true",
@@ -912,6 +921,11 @@
     ]
   }
 }]]></component>
+  <component name="ReworkedTerminalUsage">{
+  &quot;firstIdeSessionMoment&quot;: {
+    &quot;type&quot;: &quot;org.jetbrains.plugins.terminal.TerminalFirstIdeSessionMoment.BeforeTrackingStarted&quot;
+  }
+}</component>
   <component name="ShownTips">{
   &quot;shownTips&quot;: {
     &quot;Kotlin&quot;: 1693153884331,
@@ -920,9 +934,10 @@
     &quot;Kotlin_Java_convert&quot;: 1690902416912
   }
 }</component>
+  <component name="TerminalAgentsState">{}</component>
   <component name="TerminalCommandHistoryManager">
     <command-history-files>
-      <command-history-file filename="VTHelper-history" project-path="/mnt/fast_storage/projects/StudioProjects/VTHelper" last-access-time="1778101480513" />
+      <command-history-file filename="Scheduler-history" project-path="/home/kloud/Documents/Projects/personal/Scheduler" last-access-time="1794407477140" />
     </command-history-files>
   </component>
   <component name="TerminalUiSettingsManager">
