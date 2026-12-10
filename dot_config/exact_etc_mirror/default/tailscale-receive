@@ -1,0 +1,5 @@
+TARGET_USER=kloud
+TARGET_DIR=/home/kloud/Downloads/tailscale
+POLL_INTERVAL=15s
+ARCHIVE_DAYS=14
+LOG_LEVEL=info
