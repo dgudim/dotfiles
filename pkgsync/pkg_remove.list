@@ -136,6 +136,7 @@ printrun
 lsfg-vk-git
 aw-watcher-media-player-git
 gjs
+spotube-bin
 
 # Obsolete
 dbeaver-plugin-svg-format
@@ -218,7 +219,8 @@ czkawka-gui-bin
 gst-plugin-libcamera
 pipewire-libcamera
 
-# Replaced with the bare version
+# Replaced with kid3
+tageditor
 tageditor-qt6
 
 # Replaced with tailspin

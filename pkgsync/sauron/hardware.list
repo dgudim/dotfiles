@@ -31,6 +31,25 @@ dsnote-git
 gopreload-git
 sphereview-git
 
+# FPV
+expresslrs-configurator-bin
+betaflight-configurator-bin
+inav-configurator-bin
+
+# Work
+jdk17-openjdk
+jdk25-openjdk
+jre21-openjdk
+jre8-openjdk-headless
+aspnet-runtime
+aspnet-runtime-8.0
+aspnet-runtime-9.0
+aspnet-targeting-pack
+aspnet-targeting-pack-8.0
+aspnet-targeting-pack-9.0
+dotnet-sdk-8.0
+dotnet-sdk-9.0
+
 # Hass
 kiot-git
 

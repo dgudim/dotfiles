@@ -52,6 +52,7 @@ maven
 mongodb
 mongodb-compass
 bruno
+encfs
 
 ## Kubernetes
 google-cloud-cli

@@ -275,7 +275,7 @@ plasma-keyboard
 
 
 # GUI APPS
-nextcloud
+nextcloud-client
 qownnotes
 rssguard
 gajim
@@ -595,6 +595,8 @@ mpv-modernz
 mpv-thumbfast-git
 umu-launcher
 cachyos-ksm-settings-git
+# For llama-cpp for digikam
+ggml-vulkan
 nogon-bin
 
 ## Browser sync to RAM
@@ -716,6 +718,7 @@ rustup
 cargo-cache
 cargo-binstall
 cargo-run-bin
+rust-analyzer
 perl
 perl-archive-zip
 perl-yaml-tiny
@@ -1133,8 +1136,6 @@ nicotine+
 pavucontrol-qt
 kmidimon
 carla
-tageditor
-spotube-bin
 plugdata-bin
 soundux
 
@@ -1272,6 +1273,7 @@ fltk
 geocode-glib
 libfaketime
 libwmf
+libnatpmp
 
 
 
