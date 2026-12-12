@@ -14,6 +14,7 @@ sudo zfs set sync=disabled chonker # Treat sync writes as async, I don't care, I
 sudo zfs create chonker/media
 sudo zfs create chonker/music
 sudo zfs create chonker/photos
+sudo zfs create chonker/filedump
 
 sudo zfs set compression=off chonker/media
 sudo zfs set compression=off chonker/music
