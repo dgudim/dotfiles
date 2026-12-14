@@ -53,7 +53,7 @@ alsa-firmware alsa-plugins bluez bluez-firmware bluez-auto-enable-devices
 sudo zypper install zram-generator
 
 # Unused services
-sudo zypper remove snapper firewalld cups cups-client dnsmasq samba quota plocate rsyslog syslog-service wicked wicked-service
+sudo zypper remove snapper firewalld cups cups-client dnsmasq snmp-mibs postfix samba quota plocate rsyslog syslog-service wicked wicked-service
 sudo systemctl mask firewalld apparmor auditd rsyslog.service
 
 # Handled by scrutiny
