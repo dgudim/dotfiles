@@ -135,3 +135,39 @@ services:
         - /home/kloud/hass/power-mqtt.py:/app/power-mqtt.py:ro
       command: ["sh", "-c", "pip install --no-cache-dir paho-mqtt >/dev/null && python -u /app/power-mqtt.py"]
 
+    bluehood:
+      image: ghcr.io/dannymcc/bluehood:latest
+      container_name: bluehood
+      labels:
+        homepage.group: "Home"
+        homepage.name: "Bluehood"
+        homepage.icon: "mdi-bluetooth"
+        homepage.href: "${BLUEHOOD_URL}"
+        homepage.description: "Nearby Bluetooth devices"
+        homepage.weight: "15"
+        caddy: "${BLUEHOOD_SITES}"
+        caddy.log: access
+        caddy.reverse_proxy: "{{upstreams 8080}}"
+        caddy_ingress_network: "proxy"
+      restart: unless-stopped
+      cap_add:
+        - NET_ADMIN
+        - NET_RAW
+      environment:
+        - TZ=${TZ}
+        - PUID=${PUID}
+        - PGID=${PGID}
+        - BLUEHOOD_NTFY_SERVER=${NTFY_URL}
+        - BLUEHOOD_ADAPTER=hci1
+        - BLUEHOOD_CLASSIC_ADAPTER=none
+      volumes:
+        - /run/dbus:/run/dbus:ro
+        - /mnt/sata_500/bluehood:/data
+      networks:
+        - default
+        - proxy
+
+networks:
+  proxy:
+    name: proxy
+    external: true
