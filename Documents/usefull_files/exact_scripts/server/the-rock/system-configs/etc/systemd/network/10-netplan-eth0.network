@@ -3,6 +3,7 @@ PermanentMACAddress=ea:3c:a0:b5:c2:59
 
 [Network]
 DHCP=yes
+IgnoreCarrierLoss=yes
 IPv6AcceptRA=yes
 DNS=192.168.50.180
 Domains=~kloud.home
