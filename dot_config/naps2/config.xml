@@ -115,6 +115,18 @@
       <Maximized>true</Maximized>
     </FormState>
     <FormState>
+      <Name>ErrorForm</Name>
+      <Location>
+        <X>0</X>
+        <Y>0</Y>
+      </Location>
+      <Size>
+        <Width>413</Width>
+        <Height>220</Height>
+      </Size>
+      <Maximized>false</Maximized>
+    </FormState>
+    <FormState>
       <Name>GtkDesktopForm</Name>
       <Location>
         <X>0</X>
@@ -134,4 +146,5 @@
   <DeviceListAsTextOnly>false</DeviceListAsTextOnly>
   <ImageSettings />
   <LastImageExt>jpg</LastImageExt>
+  <ManualDuplexSettings />
 </UserConfig>

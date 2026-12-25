@@ -24,6 +24,7 @@ IntegratedRoundedRectangleBottomPadding=1
 LockFullHeightButtonSpacingLeftRight=true
 
 [Global]
+MigratedPre674=true
 RefreshedConfig=6.5.git
 
 [ShadowStyle]
