@@ -77,9 +77,9 @@ sudo systemctl enable --now \
 NetworkManager systemd-resolved avahi-daemon sshd \
 bluetooth chronyd docker cron.service fstrim.timer
 
-sudo bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../hass-watchdog/install.sh"
-sudo bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../docker-ordered-start-stop/install.sh"
-sudo bash "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../disksleep/install.sh"
+sudo bash "$SERVER_DIR/hass-watchdog/install.sh"
+sudo bash "$SERVER_DIR/docker-ordered-start-stop/install.sh"
+sudo bash "$SERVER_DIR/disksleep/install.sh"
 
 curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
 
@@ -97,3 +97,6 @@ sudo systemctl restart docker systemd-journald
 # Nfs caching
 sudo zypper install cachefilesd
 sudo systemctl enable cachefilesd
+
+# Save journal to disk when shutting down
+sudo bash "$SERVER_DIR/shutdown-journal/install.sh"

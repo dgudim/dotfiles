@@ -1,0 +1,18 @@
+[Unit]
+Description=Keep the end of the journal across reboots
+DefaultDependencies=no
+RequiresMountsFor=/var/log/journal
+After=local-fs.target systemd-journald.service
+# Normal services are ordered AFTER basic.target: start before them and stop after
+Before=basic.target shutdown.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/opt/shutdown-journal/shutdown-journal restore
+ExecStop=/opt/shutdown-journal/shutdown-journal save
+TimeoutStopSec=2min
+
+[Install]
+WantedBy=multi-user.target
