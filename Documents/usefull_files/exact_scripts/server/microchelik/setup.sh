@@ -42,7 +42,7 @@ libhidapi-hidraw0 pkgconf hunspell cronie cronie-anacron \
 hdparm sdparm
 
 # Unused stuff
-sudo zypper remove git-gui gitk tk
+sudo zypper remove git-gui gitk tk xdg-desktop-portal
 
 # Audio deps
 sudo zypper install \
