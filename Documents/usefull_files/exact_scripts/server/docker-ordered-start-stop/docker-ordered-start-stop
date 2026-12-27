@@ -7,6 +7,15 @@ STOP_LAST="postgres valkey mariadb nextcloud-aio-database pihole tailscale"
 stop_last()  { grep -xF  "$(printf '%s\n' $STOP_LAST)" "$STATE" || true; }
 stop_first() { grep -vxF "$(printf '%s\n' $STOP_LAST)" "$STATE" || true; }
 
+# retry every 10s for up to 30 min
+retry() {
+  deadline=$(( $(date +%s) + 1800 ))
+  until docker "$@"; do
+    [ "$(date +%s)" -lt "$deadline" ] || return 1
+    sleep 10
+  done
+}
+
 case ${1:-} in
   stop)
     mkdir -p "$(dirname "$STATE")"
@@ -16,8 +25,8 @@ case ${1:-} in
     ;;
   start)
     [ -f "$STATE" ] || exit 0
-    [ -z "$(stop_last)" ]  || docker start $(stop_last)
-    [ -z "$(stop_first)" ] || docker start $(stop_first)
+    [ -z "$(stop_last)" ]  || retry start $(stop_last)
+    [ -z "$(stop_first)" ] || retry start $(stop_first)
     rm "$STATE"
     ;;
   *)
