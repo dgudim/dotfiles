@@ -63,6 +63,7 @@ SYSTEM_FILES = [
     "/etc/nsswitch.conf",
     "/etc/avahi/avahi-daemon.conf",
     "/etc/NetworkManager/system-connections/eth0.nmconnection",
+    "/etc/NetworkManager/conf.d/90-ignore-carrier-eth0.conf",
 
     # Hass UPS
     secret("/opt/hass-power-monitor/hass-power-monitor-config.json")

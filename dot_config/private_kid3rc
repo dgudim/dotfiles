@@ -52,7 +52,7 @@ HideV1=false
 HideV2=false
 HideV3=false
 PlayOnDoubleClick=true
-PlayToolBarVisible=false
+PlayToolBarVisible=true
 PreferredAudioOutput=
 SelectFileOnPlayEnabled=false
 
@@ -165,6 +165,7 @@ LowercaseId3RiffChunk=false
 MarkOversizedPictures=false
 MarkStandardViolations=true
 MarkTruncations=true
+MatroskaWriteStyle=Compact
 MaximumPictureSize=131072
 OnlyCustomGenres=false
 PictureNameItem=0
