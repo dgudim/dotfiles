@@ -240,6 +240,7 @@ services:
             - ./config/vector/vector.yaml:/etc/vector/vector.yaml:ro
             - /mnt/sata_500/vector/geoip:/etc/vector/geoip:ro
             - /mnt/sata_500/vector/data:/var/lib/vector
+            - /var/log/journal:/var/log/journal:ro
             - /run/log/journal:/run/log/journal:ro
             - /run/journal-remote:/run/journal-remote:ro
             - /etc/machine-id:/etc/machine-id:ro
@@ -264,7 +265,8 @@ services:
             - /home/kloud/monitoring:/home/kloud/monitoring
             - /mnt/sata_500/vector/geoip:/mnt/sata_500/vector/geoip:ro
             - /tmp:/tmp
-        command: ["sh", "-c", "pip install --no-cache-dir maxminddb >/dev/null && exec sleep infinity"]
+        init: true
+        command: ["sh", "-c", "pip install --no-cache-dir maxminddb >/dev/null && exec python -u /home/kloud/monitoring/conntrack-sources.py"]
 
 
 networks:

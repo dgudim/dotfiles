@@ -29,13 +29,19 @@ services:
             - PUID=${PUID}
             - PGID=${PGID}
             - TZ=${TZ}
-            - MINIDLNA_MEDIA_DIR=/music
+            - MINIDLNA_MEDIA_DIR_1=A,/music
+            - MINIDLNA_MEDIA_DIR_2=V,/media
+            - MINIDLNA_NETWORK_INTERFACE=eth0
             - MINIDLNA_FRIENDLY_NAME=MikrochelikDl
             - MINIDLNA_NOTIFY_INTERVAL=30
             - MINIDLNA_INOTIFY=no
+            - MINIDLNA_ALBUM_ART_NAMES=cover.jpg/Cover.jpg/folder.jpg/Folder.jpg/front.jpg
+            - MINIDLNA_LOG_LEVEL=general,artwork,database,inotify,scanner,metadata,http,ssdp,tivo=warn
+            - FORCE_SCAN=true
         volumes:
             - chonker-music:/music:ro
             - chonker-media:/media:ro
+            - /mnt/sata_500/minidlna:/minidlna/cache
 
 
     navidrome:

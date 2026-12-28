@@ -19,6 +19,7 @@ sources:
   # Host journal (systemd services, kernel, and Docker containers via the journald log driver).
   journal:
     type: journald
+    current_boot_only: false
 
   remote_journal:
     type: journald

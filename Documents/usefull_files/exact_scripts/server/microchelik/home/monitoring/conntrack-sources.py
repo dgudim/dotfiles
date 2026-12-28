@@ -550,4 +550,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    while True:
+        try:
+            main()
+        except Exception as error:  # VictoriaMetrics restarting, etc.: try again next run
+            print(f"run failed: {error!r}", flush=True)
+        time.sleep(60)
