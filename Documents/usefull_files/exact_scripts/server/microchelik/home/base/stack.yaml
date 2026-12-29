@@ -226,7 +226,11 @@ services:
       - /mnt/sata_500:/mnt/sata_500
       - the-rock-ssd:/the-rock-ssd
       - chonker-photos:/chonker-photos
-      - /mnt/usb_2t:/mnt/usb_2t
+      - type: bind
+        source: /mnt/usb_2t
+        target: /mnt/usb_2t
+        bind:
+          propagation: rslave
     tmpfs:
       - /tmp:size=1g
     networks:
