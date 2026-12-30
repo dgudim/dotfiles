@@ -1,0 +1,33 @@
+#!/bin/sh
+# Persist the end of each boot's journal on disk
+#   save:    copy this boot's last hour into journald folder + journal-upload position
+#   restore: put journal-upload position back
+set -eu
+
+journal_dir=/var/log/journal/$(cat /etc/machine-id)
+upload_state=/var/lib/private/systemd/journal-upload/state
+saved_upload_state=/var/log/journal/journal-upload.state
+
+case ${1:-} in
+save)
+    mkdir -p "$journal_dir"
+    file="$journal_dir/shutdown-$(date +%Y-%m-%d_%H%M%S).journal"
+    journalctl -b --since=-1h -o export | /usr/lib/systemd/systemd-journal-remote -o "$file" -
+    chown root:systemd-journal "$file"
+    chmod 640 "$file"
+    if [ -f "$upload_state" ]; then
+        cp "$upload_state" "$saved_upload_state"
+    fi
+    # keep last 5
+    ls -1t "$journal_dir"/shutdown-*.journal | tail -n +6 | xargs -r rm --
+    ;;
+restore)
+    if [ -f "$saved_upload_state" ] && [ -d "$(dirname "$upload_state")" ]; then
+        cp "$saved_upload_state" "$upload_state"
+    fi
+    ;;
+*)
+    echo "usage: $0 save|restore" >&2
+    exit 1
+    ;;
+esac

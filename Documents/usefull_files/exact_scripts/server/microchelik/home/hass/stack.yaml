@@ -133,6 +133,7 @@ services:
         - MQTT_PASSWORD=${MQTT_PASSWORD}
       volumes:
         - /home/kloud/hass/power-mqtt.py:/app/power-mqtt.py:ro
+      init: true
       command: ["sh", "-c", "pip install --no-cache-dir paho-mqtt >/dev/null && python -u /app/power-mqtt.py"]
 
     bluehood:
@@ -158,7 +159,7 @@ services:
         - PUID=${PUID}
         - PGID=${PGID}
         - BLUEHOOD_NTFY_SERVER=${NTFY_URL}
-        - BLUEHOOD_ADAPTER=hci1
+        - BLUEHOOD_ADAPTER=hci0
         - BLUEHOOD_CLASSIC_ADAPTER=none
       volumes:
         - /run/dbus:/run/dbus:ro

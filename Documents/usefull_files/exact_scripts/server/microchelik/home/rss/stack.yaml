@@ -10,7 +10,9 @@ x-ttrss-env: &ttrss-env
 
 services:
   tt-rss-app:
-    image: supahgreg/tt-rss:latest
+    build:
+      context: .
+      dockerfile: ttrss.Dockerfile
     container_name: tt-rss-app
     restart: unless-stopped
     networks:
@@ -29,7 +31,9 @@ services:
       - /mnt/sata_500/rss/tt-rss/config.d:/opt/tt-rss/config.d:ro
 
   tt-rss-updater:
-    image: supahgreg/tt-rss:latest
+    build:
+      context: .
+      dockerfile: ttrss.Dockerfile
     container_name: tt-rss-updater
     restart: unless-stopped
     networks:
