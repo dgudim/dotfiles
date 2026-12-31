@@ -1,0 +1,5 @@
+[codec]
+0x10ec0b00 0x10438797 0
+
+[hint]
+indep_hp = yes

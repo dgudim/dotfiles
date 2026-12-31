@@ -6,7 +6,14 @@ adwaita-steam-gtk --update
 {{ end }}
 
 {{ if (eq .chezmoi.hostname "sauron") }}
+
 sudo chown kloud:kloud -R /usr/share/gopreload/
+
+# Separate front-panel audio output, see modprobe.d/sauron-hda-indep-hp.conf
+sudo install --owner=root --group=root --mode=0644 \
+    "{{ .chezmoi.sourceDir }}/Documents/hda/sauron-alcs1200a-indep-hp.fw" \
+    /lib/firmware/sauron-alcs1200a-indep-hp.fw
+
 {{ end }}
 
 wineasio-register

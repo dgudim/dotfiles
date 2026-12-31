@@ -2,6 +2,7 @@
 ./pkgsync
 ./Documents/termux
 ./Documents/drone_configs
+./Documents/hda
 ./Documents/usefull_files/scripts/server
 **/*.src.ini
 {{- if ne .chezmoi.hostname "nuclear-submarine" }}
@@ -12,6 +13,7 @@
     ./.config/systemd/user/openrgb_keyboard.service
     ./.config/wireplumber/wireplumber.conf.d/disable-extra-mics.conf
     ./.config/pipewire/pipewire.conf.d/vibration-speaker.conf
+    ./.config/etc_mirror/modprobe.d/sauron-hda-indep-hp.conf
 {{- end }}
 ./update_apply_hooks
 ./common_functions.py
