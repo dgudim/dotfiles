@@ -182,6 +182,7 @@ cryfs
 gocryptfs
 ntfs-3g
 fsarchiver
+quota-tools
 
 ### GUIs
 gparted
@@ -272,6 +273,7 @@ kvantum
 kvantum-qt5
 plasma-login-manager
 plasma-keyboard
+gendesk
 
 
 # GUI APPS
@@ -571,6 +573,7 @@ mpv-mpris
 cachyos-ananicy-rules-git
 arch-udev-usb-sync
 udev-notify-my
+tailscale-receiver-git
 journalctl-desktop-notification-git
 # syncthing-appmenu
 rlwrap
@@ -1138,6 +1141,7 @@ kmidimon
 carla
 plugdata-bin
 soundux
+feishin
 
 # GRAPHICS, VIDEO
 mesa-utils

@@ -39,8 +39,8 @@ StreamAudioEncoder=aac
 RecAudioEncoder=aac
 RecTracks=1
 {{ if eq .chezmoi.hostname "sauron" -}}
-StreamEncoder=nvenc
-RecEncoder=nvenc
+StreamEncoder=ffmpeg_vaapi
+RecEncoder=ffmpeg_vaapi
 {{- else -}}
 StreamEncoder=x264
 RecEncoder=qsv

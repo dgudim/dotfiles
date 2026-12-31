@@ -405,11 +405,6 @@ wine_wayland() {
 	DISPLAY= wine "$@"
 }
 
-nvidia_run() {
-	export LIBVA_DRIVER_NAME=nvidia
-	"$@"
-}
-
 intel_run() {
 	export VDPAU_DRIVER=va_gl
 	"$@"

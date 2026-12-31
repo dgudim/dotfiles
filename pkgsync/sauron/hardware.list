@@ -1,20 +1,18 @@
 # Hardware
 amd-ucode
 
-# Amd cpu stuff
+# Amd stuff
 ryzen_monitor-git
 ryzen_smu-dkms-git
 zenergy-dkms-git
-
-# Nvidia
-nvidia-open-dkms
-nvidia-settings
-libva-nvidia-driver
-lib32-opencl-nvidia
-lib32-nvidia-utils
-nvidia-container-toolkit
-cudnn9.3-cuda12.5
-nvidia-patch-git
+vulkan-mesa-layers
+vulkan-radeon
+libvdpau-va-gl
+lib32-vulkan-mesa-layers
+lib32-vulkan-radeon
+rocm-opencl-runtime
+amdgpu_top
+amdsmi
 
 # Rgb stuff
 openrazer-driver-dkms
@@ -23,13 +21,16 @@ openrgb
 # Misc
 noisetorch-git
 upscayl-bin
-ollama-cuda
+ollama-vulkan
+ollama-rocm
 freecad
 openscad
 nomadnet
 dsnote-git
 gopreload-git
 sphereview-git
+gyroflow-git
+jami-qt
 
 # FPV
 expresslrs-configurator-bin

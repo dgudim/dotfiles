@@ -1,8 +1,0 @@
-[Unit]
-Description=Set power limit 10 seconds after boot
-
-[Timer]
-OnBootSec=10
-
-[Install]
-WantedBy=timers.target
