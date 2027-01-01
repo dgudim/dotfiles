@@ -40,9 +40,11 @@ SYSTEM_FILES = [
     # Storage
     "/etc/modprobe.d/zfs.conf",
     secret("/etc/zfs/zed.d/zed.rc"), # Has ntfy token
-    # NFS server
+    # NFS and SMB
     "/etc/exports",
     "/etc/nfs.conf",
+    "/etc/nfs.conf.d/local.conf",
+    "/etc/samba/smb.conf",
 
     # disable armbian-ramlog + zram
     "/etc/default/armbian-ramlog",

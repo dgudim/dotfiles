@@ -35,6 +35,7 @@ SYSTEM_FILES = [
     "/etc/udev/rules.d/*.rules",
     "/etc/default/grub",
     "/etc/locale.conf",
+    "/etc/zypp/zypp.conf",
 
     # Settings for monitoring
     "/etc/sysctl.d/99-conntrack-acct.conf",

@@ -46,7 +46,7 @@ sudo apt install cpufrequtils hdparm sdparm lm-sensors
 sudo apt remove exim4-base exim4-config exim4-daemon-light plymouth
 
 # Unused services
-sudo apt remove firewalld cups cups-client dnsmasq network-manager samba folder2ram unattended-upgrades quota plocate
+sudo apt remove firewalld cups cups-client dnsmasq network-manager folder2ram unattended-upgrades quota plocate
 sudo systemctl mask firewalld apparmor auditd rsyslog.service armbian-ramlog.service
 
 # Handled by scrutiny
@@ -88,6 +88,10 @@ sudo systemctl enable  --now armbian-zram-config loadcpufreq.service nfs-server.
 sudo systemctl enable  --now systemd-journal-upload.service
 sudo systemctl disable --now systemd-journal-remote.socket
 sudo systemctl restart docker systemd-journald
+
+# Smb
+sudo apt install samba wsdd2
+sudo systemctl enable --now wsdd2 smb nmbd
 
 # Fan curve from CPU and disk temperatures, spins idle disks down
 sudo bash "$SERVER_DIR/fancontrol/install.sh"
