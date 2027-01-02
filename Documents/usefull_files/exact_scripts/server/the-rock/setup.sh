@@ -92,6 +92,7 @@ sudo systemctl restart docker systemd-journald
 # Smb
 sudo apt install samba wsdd2
 sudo systemctl enable --now wsdd2 smb nmbd
+sudo smbpasswd kloud
 
 # Fan curve from CPU and disk temperatures, spins idle disks down
 sudo bash "$SERVER_DIR/fancontrol/install.sh"
